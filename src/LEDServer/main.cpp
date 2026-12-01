@@ -18,8 +18,8 @@ Adafruit_LSM6DSOX leftSox;
 Adafruit_8x8matrix matrix;
 bool leftImuReady = false;
 
-const char ssid[] = USER;  // change your network SSID (name)
-const char pass[] = PASSWORD;   // change your network password (use for WPA, or use as key for WEP)
+const char ssid[] = "Riley";  // change your network SSID (name)
+const char pass[] = "wifipassword";   // change your network password (use for WPA, or use as key for WEP)
 
 int masterReadings[16] = {};
 
@@ -49,16 +49,16 @@ int status = WL_IDLE_STATUS;
 
 bool matrixReady = false;
 
+// Change 4 corners to show three rectangles 
 void showSampleLayer(int layer) {
   if (!matrixReady) {
     return;
   }
 
-  const int x = (layer % 2) * 6;
-  const int y = (layer / 2) * 6;
+  const int y = layer * 3;  // 0 → top, 1 → middle, 2 → bottom
 
   matrix.clear();
-  matrix.fillRect(x, y, 2, 2, LED_ON);
+  matrix.fillRect(0, y, 8, 2, LED_ON);
   matrix.writeDisplay();
 }
 
@@ -138,7 +138,7 @@ void loop() {
   // }
 
   if (thumbButton.isPressed()) {
-    masterReadings[7] = (thumbButtonReading + 1) % 4;
+    masterReadings[7] = (thumbButtonReading + 1) % 3;
     showSampleLayer(masterReadings[7]);
     thumbButtonReading++;
   }

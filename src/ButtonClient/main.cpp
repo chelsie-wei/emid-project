@@ -26,8 +26,11 @@ const float SOFT_POT_3_PIN = A0;
 Adafruit_LSM6DSOX sox;
 bool imuReady = false;
 
-const char ssid[] = USER;  // change your network SSID (name)
-const char pass[] = PASSWORD;   // change your network password (use for WPA, or use as key for WEP)
+const char ssid[] = "Riley";  // change your network SSID (name)
+const char pass[] = "wifipassword";
+
+// const char ssid[] = USER;  // change your network SSID (name)
+// const char pass[] = PASSWORD;   // change your network password (use for WPA, or use as key for WEP)
 const int ANALOG_X_CORRECTION = 128;
 const int ANALOG_Y_CORRECTION = 128;
 
@@ -42,6 +45,7 @@ int button4State = 0;
 const int serverPort = 4080;
 
 IPAddress serverAddress(172, 20, 10, 8);
+// IPAddress serverAddress(172, 20, 10, 2);
 WiFiClient TCPclient;
 int status = WL_IDLE_STATUS;
 
