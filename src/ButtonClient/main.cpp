@@ -26,8 +26,8 @@ const float SOFT_POT_3_PIN = A0;
 Adafruit_LSM6DSOX sox;
 bool imuReady = false;
 
-const char ssid[] = "Riley";  // change your network SSID (name)
-const char pass[] = "wifipassword";
+const char ssid[] = NAME;  // change your network SSID (name)
+const char pass[] = PASSWORD;
 
 // const char ssid[] = USER;  // change your network SSID (name)
 // const char pass[] = PASSWORD;   // change your network password (use for WPA, or use as key for WEP)

@@ -18,8 +18,8 @@ Adafruit_LSM6DSOX leftSox;
 Adafruit_8x8matrix matrix;
 bool leftImuReady = false;
 
-const char ssid[] = "Riley";  // change your network SSID (name)
-const char pass[] = "wifipassword";   // change your network password (use for WPA, or use as key for WEP)
+const char ssid[] = NAME;  // change your network SSID (name)
+const char pass[] = PASSWORD;
 
 int masterReadings[16] = {};
 
